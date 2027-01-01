@@ -16,8 +16,7 @@
 	"scripts": {
 		"fix": "turbo run fix && bun fmt docs README.md",
 		"compile": "turbo run compile",
-		"check": "turbo run check",
-		"check:docs": "bun fmt --check docs README.md",
+		"check": "turbo run check && bun fmt --check docs README.md",
 		"dev": "turbo run dev"
 	},
 	"devDependencies": {

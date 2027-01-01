@@ -29,7 +29,4 @@ jobs:
         run: bun install
 
       - name: Run checks
-        run: bun check:docs && bun check
-
-      - name: Run test build
-        run: bun run build
+        run: bun check

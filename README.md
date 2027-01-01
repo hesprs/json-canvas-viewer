@@ -126,14 +126,19 @@ For full elaboration about the instantiation and APIs, please refer to [the docu
 
 ### 🦾 It's the Age of Agents
 
-Copy and paste the following prompt to OpenCode, ClaudeCode, Cursor or even a chat bot, replace the placeholder to your task, let it handle everything for you:
+Copy and paste the following prompt to your agent, replace the placeholder to your task, let it handle everything for you:
 
 ```markdown
 I'm using `json-canvas-viewer`, a library to view JSON Canvas (from Obsidian) interactively in a browser. Read its documentations, figure out wether to use `chimp` version or `full` version, and help me with my requirements.
 
 **Documentation**:
 
-[Readme](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/README.md) [Quick Start and React / Vue / Preact/Vite Integration](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/1-%F0%9F%9A%80-Quick-Start.md) [Construction Details](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/2-%F0%9F%8F%97%EF%B8%8F-Construction-Details.md) [Modules](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/3-%F0%9F%A7%A9-Modules.md) [Prerendering](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/4-%F0%9F%96%87%EF%B8%8F-Prerendering.md) [CSS Styling](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/6-%F0%9F%8E%A8-CSS-Styling.md)
+- [Readme](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/README.md)
+- [Quick Start and React / Vue / Preact/Vite Integration](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/1-%F0%9F%9A%80-Quick-Start.md)
+- [Construction Details](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/2-%F0%9F%8F%97%EF%B8%8F-Construction-Details.md)
+- [Modules](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/3-%F0%9F%A7%A9-Modules.md)
+- [Prerendering](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/4-%F0%9F%96%87%EF%B8%8F-Prerendering.md)
+- [CSS Styling](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/6-%F0%9F%8E%A8-CSS-Styling.md)
 
 **Requirements**:
 

@@ -1,8 +1,5 @@
 // #region Informative Types
-export type Coordinates = {
-	x: number;
-	y: number;
-};
+export type Coordinates = { x: number; y: number };
 
 export type NodeBounds = {
 	minX: number;
@@ -15,12 +12,7 @@ export type NodeBounds = {
 	centerY: number;
 };
 
-export type Box = {
-	top: number;
-	right: number;
-	bottom: number;
-	left: number;
-};
+export type Box = { top: number; right: number; bottom: number; left: number };
 // #endregion =====================================================================
 
 // #region [DO NOT MODIFY] SynthKernel Core Types
@@ -39,8 +31,7 @@ type UnionToIntersection<U> = (U extends General ? (k: U) => void : never) exten
 type GeneralModuleInput = ReadonlyArray<GeneralConstructor> | ReadonlyArray<GeneralObject>;
 
 export type ModuleInput<T extends GeneralConstructor> =
-	| ReadonlyArray<T>
-	| ReadonlyArray<InstanceType<T>>;
+	ReadonlyArray<T> | ReadonlyArray<InstanceType<T>>;
 
 type Instances<T extends GeneralModuleInput> =
 	T extends ReadonlyArray<GeneralConstructor> ? InstanceType<T[number]> : T[number];

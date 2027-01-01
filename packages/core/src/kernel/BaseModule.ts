@@ -14,7 +14,6 @@ export type Augmentation<M extends ModuleInput> = Orchestratable<M, '_Augmentati
 export type BaseArgs = ConstructorParameters<GeneralModuleCtor>;
 
 export class BaseModule<O extends BaseOptions = BaseOptions, A extends GeneralObject = {}> {
-	declare private static readonly _BaseModuleBrand: unique symbol; // Nominal marker
 	declare _Augmentation: A;
 	onStart: Hook['subscribe'];
 	onRestart: Hook['subscribe'];

@@ -1,7 +1,3 @@
-import type { BaseOptions } from '$';
-import type { BaseArgs } from '$/BaseModule';
-import type { Coordinates } from '$/types';
-import type { Options as PointeractOptions, Events, PointeractInterface } from 'pointeract';
 import { BaseModule } from '$/BaseModule';
 import DataManager from '$/DataManager';
 import OverlayManager from '$/OverlayManager';
@@ -9,23 +5,25 @@ import { hook } from '$/utilities';
 import {
 	Click,
 	Drag,
+	Lubricator,
+	lubricatorDragPreset as drag,
+	lubricatorPanPreset as pan,
+	lubricatorZoomPreset as zoom,
 	MultitouchPanZoom,
 	Pointeract,
 	PreventDefault,
 	WheelPanZoom,
-	Lubricator,
-	lubricatorPanPreset as pan,
-	lubricatorZoomPreset as zoom,
-	lubricatorDragPreset as drag,
 } from 'pointeract';
+import type { BaseOptions } from '$';
+import type { BaseArgs } from '$/BaseModule';
+import type { Coordinates } from '$/types';
+import type { Events, Options as PointeractOptions, PointeractInterface } from 'pointeract';
 
 type LoadedModules = [Click, Drag, WheelPanZoom, PreventDefault, MultitouchPanZoom, Lubricator];
 
 type LoadedEvents = Events<LoadedModules>;
 
-type Options = {
-	pointeract?: PointeractOptions<LoadedModules>;
-} & BaseOptions;
+type Options = { pointeract?: PointeractOptions<LoadedModules> } & BaseOptions;
 
 type Augmentation = {
 	pan: InteractionHandler['pan'];
@@ -86,10 +84,7 @@ export default class InteractionHandler extends BaseModule<Options, Augmentation
 	};
 
 	private readonly onPan = (event: LoadedEvents['pan']) => {
-		this.truePan({
-			x: event.deltaX,
-			y: event.deltaY,
-		});
+		this.truePan({ x: event.deltaX, y: event.deltaY });
 	};
 	private readonly onZoom = (event: LoadedEvents['zoom']) => {
 		this.trueZoom(event.factor, event);

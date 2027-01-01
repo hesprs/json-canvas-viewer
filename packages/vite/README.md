@@ -64,4 +64,4 @@ The plugin accepts an argument to customize the parser. You can pass anything th
 
 ## 📝 Copyright & License
 
-Copyright ©️ 2025-2026 Hesprs (Hēsperus) | [MIT License](https://mit-license.org/)
+Copyright ©️ 2025-2027 Hēsperus | [MIT License](https://mit-license.org/)

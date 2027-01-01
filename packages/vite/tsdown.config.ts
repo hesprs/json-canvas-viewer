@@ -1,15 +1,10 @@
 import { defineConfig } from 'tsdown';
 
 export default defineConfig({
-	dts: {
-		eager: true,
-	},
+	dts: { tsc: { eager: true } },
 	entry: ['src/index.ts', 'src/canvas.d.ts'],
 	minify: true,
-	outExtensions: () => ({
-		dts: '.d.ts',
-		js: '.js',
-	}),
+	outExtensions: () => ({ dts: '.d.ts', js: '.js' }),
 	plugins: [
 		{
 			generateBundle(

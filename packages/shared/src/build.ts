@@ -1,5 +1,5 @@
 // oxlint-disable import/no-nodejs-modules
-import { resolve, dirname } from 'path';
+import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 
 export default function createP(url: string) {

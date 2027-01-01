@@ -1,22 +1,14 @@
-import type { BaseOptions } from '$';
-import type { BaseArgs } from '$/BaseModule';
-import type { HslColor } from '@ahmedsemih/color-fns';
 import { BaseModule } from '$/BaseModule';
 import DataManager from '$/DataManager';
 import { hook } from '$/utilities';
-import { parseHex, toHslString, rgbToHsl, parseHsl, parseRgb } from '@ahmedsemih/color-fns';
+import { parseHex, parseHsl, parseRgb, rgbToHsl, toHslString } from '@ahmedsemih/color-fns';
+import type { BaseOptions } from '$';
+import type { BaseArgs } from '$/BaseModule';
+import type { HslColor } from '@ahmedsemih/color-fns';
 
-type Color = {
-	border: string;
-	background: string;
-	active: string;
-	text: string;
-	card: string;
-};
+type Color = { border: string; background: string; active: string; text: string; card: string };
 
-export type WithBorderWidth = {
-	'border-width': string;
-} & Color;
+export type WithBorderWidth = { 'border-width': string } & Color;
 
 type ColorOptions = {
 	[
@@ -26,10 +18,7 @@ type ColorOptions = {
 
 type Options = {
 	theme?: 'dark' | 'light';
-	colors?: {
-		light?: ColorOptions;
-		dark?: ColorOptions;
-	};
+	colors?: { light?: ColorOptions; dark?: ColorOptions };
 } & BaseOptions;
 
 type Augmentation = {
@@ -83,10 +72,7 @@ export default class StyleManager extends BaseModule<Options, Augmentation> {
 	private readonly colorCache: {
 		dark: Record<string, WithBorderWidth>;
 		light: Record<string, WithBorderWidth>;
-	} = {
-		dark: {},
-		light: {},
-	};
+	} = { dark: {}, light: {} };
 
 	constructor(...args: BaseArgs) {
 		super(...args);
@@ -118,10 +104,7 @@ export default class StyleManager extends BaseModule<Options, Augmentation> {
 		}
 
 		this.changeTheme(this.options.theme ?? 'light');
-		this.augment({
-			changeTheme: this.changeTheme,
-			onChangeTheme: this.onChangeTheme,
-		});
+		this.augment({ changeTheme: this.changeTheme, onChangeTheme: this.onChangeTheme });
 	}
 
 	private readonly hslProcessor = (color: HslColor) => {

@@ -7,10 +7,6 @@ const p = createP(import.meta.url);
 
 export default defineConfig({
 	plugins: [canvas(), preact()],
-	resolve: {
-		alias: {
-			'@': p('src'),
-		},
-	},
+	resolve: { alias: { '@': p('src') } },
 	root: 'test',
 });

@@ -1,17 +1,5 @@
-import type {
-	Options,
-	JSONCanvasViewerInterface,
-	GeneralModuleCtor,
-	Hook,
-	JSONCanvasTextNode,
-	JSONCanvasLinkNode,
-	JSONCanvasFileNode,
-	JSONCanvas,
-} from 'json-canvas-viewer';
-import type { ComponentChildren } from 'preact';
-import type { ForwardedRef } from 'preact/compat';
 import { JSONCanvasViewer } from 'json-canvas-viewer';
-import { forwardRef, createPortal, flushSync } from 'preact/compat';
+import { createPortal, flushSync, forwardRef } from 'preact/compat';
 import {
 	useCallback,
 	useImperativeHandle,
@@ -20,6 +8,18 @@ import {
 	useRef,
 	useState,
 } from 'preact/hooks';
+import type {
+	GeneralModuleCtor,
+	Hook,
+	JSONCanvas,
+	JSONCanvasFileNode,
+	JSONCanvasLinkNode,
+	JSONCanvasTextNode,
+	JSONCanvasViewerInterface,
+	Options,
+} from 'json-canvas-viewer';
+import type { ComponentChildren } from 'preact';
+import type { ForwardedRef } from 'preact/compat';
 
 type ModuleInputCtor = Array<GeneralModuleCtor>;
 
@@ -44,9 +44,7 @@ type FileSlotProps = {
 	onLoseActive: Hook;
 };
 
-type ViewerHandle<T extends ModuleInputCtor> = {
-	viewer?: JSONCanvasViewerInterface<T>;
-};
+type ViewerHandle<T extends ModuleInputCtor> = { viewer?: JSONCanvasViewerInterface<T> };
 
 type ViewerProps<T extends ModuleInputCtor = ModuleInputCtor> = {
 	modules?: T;
@@ -65,11 +63,7 @@ type ViewerProps<T extends ModuleInputCtor = ModuleInputCtor> = {
 	style?: preact.CSSProperties;
 };
 
-type PortalEntry = {
-	id: string;
-	container: HTMLDivElement;
-	element: ComponentChildren;
-};
+type PortalEntry = { id: string; container: HTMLDivElement; element: ComponentChildren };
 
 const emptyOptions = {} as ViewerProps['options'];
 
@@ -151,12 +145,7 @@ export default forwardRef(
 					upsertPortal(
 						node.id,
 						container,
-						renderFn({
-							content,
-							node,
-							onActive,
-							onLoseActive,
-						} as N),
+						renderFn({ content, node, onActive, onLoseActive } as N),
 					);
 					onBeforeUnmount.subscribe(() => {
 						removePortalById(node.id);

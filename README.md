@@ -133,12 +133,7 @@ I'm using `json-canvas-viewer`, a library to view JSON Canvas (from Obsidian) in
 
 **Documentation**:
 
-[Readme](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/README.md)
-[Quick Start and React / Vue / Preact/Vite Integration](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/1-%F0%9F%9A%80-Quick-Start.md)
-[Construction Details](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/2-%F0%9F%8F%97%EF%B8%8F-Construction-Details.md)
-[Modules](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/3-%F0%9F%A7%A9-Modules.md)
-[Prerendering](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/4-%F0%9F%96%87%EF%B8%8F-Prerendering.md)
-[CSS Styling](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/6-%F0%9F%8E%A8-CSS-Styling.md)
+[Readme](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/README.md) [Quick Start and React / Vue / Preact/Vite Integration](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/1-%F0%9F%9A%80-Quick-Start.md) [Construction Details](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/2-%F0%9F%8F%97%EF%B8%8F-Construction-Details.md) [Modules](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/3-%F0%9F%A7%A9-Modules.md) [Prerendering](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/4-%F0%9F%96%87%EF%B8%8F-Prerendering.md) [CSS Styling](https://github.com/hesprs/json-canvas-viewer/raw/refs/heads/main/docs/6-%F0%9F%8E%A8-CSS-Styling.md)
 
 **Requirements**:
 
@@ -157,11 +152,11 @@ Or don't care about this at all, the agents are smart enough to search on Contex
 
 This project welcomes anyone that has ideas to improve it.
 
-- [Open a pull request](https://github.com/hesprs/pointeract/compare) for a new module, documentation update, and so on.
-- [Open an issue](https://github.com/hesprs/pointeract/issues/new) if you find a bug or have a feature request.
-- [Start a new thread in Discussions](https://github.com/hesprs/pointeract/discussions/new) if you have feature requests or questions to discuss.
-- [Report a vulnerability](https://github.com/hesprs/pointeract/security/advisories/new) if you find one, please do not disclose it publicly.
+- [Open a pull request](https://github.com/hesprs/json-canvas-viewer/compare) for a new module, documentation update, and so on.
+- [Open an issue](https://github.com/hesprs/json-canvas-viewer/issues/new) if you find a bug or have a feature request.
+- [Start a new thread in Discussions](https://github.com/hesprs/json-canvas-viewer/discussions/new) if you have feature requests or questions to discuss.
+- [Report a vulnerability](https://github.com/hesprs/json-canvas-viewer/security/advisories/new) if you find one, please do not disclose it publicly.
 
 ## 📝 Copyright & License
 
-Copyright ©️ 2025-2026 Hesprs (Hēsperus) | [MIT License](https://mit-license.org/)
+Copyright ©️ 2025-2027 Hēsperus | [MIT License](https://mit-license.org/)

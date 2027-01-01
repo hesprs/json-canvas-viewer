@@ -13,21 +13,12 @@ export type JSONCanvasFileNode = {
 	subpath?: string;
 } & JSONCanvasGenericNode;
 
-export type JSONCanvasTextNode = {
-	type: 'text';
-	text: string;
-} & JSONCanvasGenericNode;
+export type JSONCanvasTextNode = { type: 'text'; text: string } & JSONCanvasGenericNode;
 
-export type JSONCanvasLinkNode = {
-	type: 'link';
-	url: string;
-} & JSONCanvasGenericNode;
+export type JSONCanvasLinkNode = { type: 'link'; url: string } & JSONCanvasGenericNode;
 
 export type JSONCanvasNode =
-	| JSONCanvasGroupNode
-	| JSONCanvasFileNode
-	| JSONCanvasTextNode
-	| JSONCanvasLinkNode;
+	JSONCanvasGroupNode | JSONCanvasFileNode | JSONCanvasTextNode | JSONCanvasLinkNode;
 
 export type JSONCanvasEdge = {
 	id: string;
@@ -41,10 +32,7 @@ export type JSONCanvasEdge = {
 	color?: string;
 };
 
-export type JSONCanvas = {
-	nodes?: Array<JSONCanvasNode>;
-	edges?: Array<JSONCanvasEdge>;
-};
+export type JSONCanvas = { nodes?: Array<JSONCanvasNode>; edges?: Array<JSONCanvasEdge> };
 
 type JSONCanvasGenericNode = {
 	id: string;

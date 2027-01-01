@@ -33,9 +33,9 @@
 		"provenance": true
 	},
 	"scripts": {
-		"fix": "oxlint --fix && oxfmt",
-		"build": "bun --bun tsdown",
-		"check": "tsc && oxlint && oxfmt --check"
+		"fix": "oxlint --fix && bun fmt",
+		"compile": "bun --bun tsdown",
+		"check": "oxlint && bun fmt --check"
 	},
 	"dependencies": {
 		"marked": "catalog:"

@@ -1,6 +1,6 @@
-import type { Options } from '@';
-import { JSONCanvasViewer, Controls, Minimap, MistouchPreventer } from '@';
+import { Controls, JSONCanvasViewer, Minimap, MistouchPreventer } from '@';
 import canvas from '@repo/shared/demo.canvas';
+import type { Options } from '@';
 
 const options = {
 	canvas,

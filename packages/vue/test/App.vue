@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import canvas from '@repo/shared/demo.canvas';
 import Viewer from '@/Viewer.vue';
+import canvas from '@repo/shared/demo.canvas';
 </script>
 
 <template>

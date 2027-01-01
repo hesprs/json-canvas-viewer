@@ -1,10 +1,10 @@
-import { defineConfig } from 'tsdown';
 import pkg from './package.json' with { type: 'json' };
+import { defineConfig } from 'tsdown';
 
 const isChimp = process.env.MODE === 'chimp';
 
 const fullConfig = defineConfig({
-	dts: { eager: true },
+	dts: { tsc: { eager: true } },
 	entry: 'src/index.ts',
 	minify: true,
 	outExtensions: () => ({ dts: '.d.ts', js: '.js' }),

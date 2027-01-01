@@ -1,12 +1,3 @@
-import type {
-	ModuleInputCtor,
-	ModuleInput,
-	Options,
-	Augmentation,
-	GeneralModuleCtor,
-} from '$/BaseModule';
-import type { GeneralObject } from '$/types';
-import type { JSONCanvas } from '@repo/shared';
 import Controller from '$/Controller';
 import DataManager from '$/DataManager';
 import InteractionHandler from '$/InteractionHandler';
@@ -15,11 +6,17 @@ import Renderer from '$/Renderer';
 import StyleManager from '$/StyleManager';
 import { hook } from '$/utilities';
 import { Container } from '@needle-di/core';
+import type {
+	Augmentation,
+	GeneralModuleCtor,
+	ModuleInput,
+	ModuleInputCtor,
+	Options,
+} from '$/BaseModule';
+import type { GeneralObject } from '$/types';
+import type { JSONCanvas } from '@repo/shared';
 
-export type BaseOptions = {
-	container: HTMLElement;
-	loading?: 'normal' | 'lazy' | 'none';
-};
+export type BaseOptions = { container: HTMLElement; loading?: 'normal' | 'lazy' | 'none' };
 
 const internalModules = [
 	DataManager,
@@ -111,7 +108,7 @@ class JSONCanvasViewer<M extends ModuleInputCtor> {
 		this.IO?.disconnect();
 		this.IO = undefined;
 		const container = this.options.container;
-		while (container.firstChild) container.firstChild.remove();
+		container.replaceChildren();
 		this.onDispose();
 		this.container.unbindAll();
 		this.disposed = true;

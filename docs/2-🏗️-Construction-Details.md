@@ -136,8 +136,8 @@ new Viewer({
 - **To use them in React/Preact**:
 
 ```tsx
-import canvas from 'path/to/your.canvas';
 import { JSONCanvasViewerComponent as Viewer } from '@json-canvas-viewer/react'; // or '@json-canvas-viewer/preact'
+import canvas from 'path/to/your.canvas';
 
 export default function component() {
   return (
@@ -289,14 +289,13 @@ When an attachment error happens, the viewer can still function normally, but th
 Sometimes you may need to access the options type without truly instantiating a viewer. The viewer has an exported `Options` type that can be used for this. You can also pass modules to it:
 
 ```ts
-import { type Options, Minimap, MistouchPreventer } from 'json-canvas-viewer';
+import { Minimap, MistouchPreventer, type Options } from 'json-canvas-viewer';
 type MyOptions = Options<[Minimap, MistouchPreventer]>;
 ```
 
 The `MyOptions` type above is the type of the options object can be passed to the viewer that loads the `Minimap` and `MistouchPreventer` optional modules.
 
-> [!TIP]
-> `Options` type is designed to be flexible, it accepts an array of either module constructors or their instances, for example:
+> [!TIP] `Options` type is designed to be flexible, it accepts an array of either module constructors or their instances, for example:
 >
 > ```TypeScript
 > import { Minimap, MistouchPreventer } from "json-canvas-viewer";

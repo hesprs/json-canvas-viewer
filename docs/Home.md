@@ -19,11 +19,11 @@ Welcome to the JSON Canvas Viewer documentation!
 
 This project welcomes anyone that have ideas to improve it.
 
-- [Open a pull request](https://github.com/hesprs/pointeract/compare) for a new module, documentation update, and so on.
-- [Open an issue](https://github.com/hesprs/pointeract/issues/new) if you find a bug or have a feature request.
-- [Start a new thread in Discussions](https://github.com/hesprs/pointeract/discussions/new) if you have feature requests or questions to discuss.
-- [Report a vulnerability](https://github.com/hesprs/pointeract/security/advisories/new) if you find one, please do not disclose it publicly.
+- [Open a pull request](https://github.com/hesprs/json-canvas-viewer/compare) for a new module, documentation update, and so on.
+- [Open an issue](https://github.com/hesprs/json-canvas-viewer/issues/new) if you find a bug or have a feature request.
+- [Start a new thread in Discussions](https://github.com/hesprs/json-canvas-viewer/discussions/new) if you have feature requests or questions to discuss.
+- [Report a vulnerability](https://github.com/hesprs/json-canvas-viewer/security/advisories/new) if you find one, please do not disclose it publicly.
 
 ## Copyright & License
 
-Copyright ©️ 2025-2026 Hesprs (Hēsperus) | [MIT License](https://mit-license.org/)
+Copyright ©️ 2025-2027 Hēsperus | [MIT License](https://mit-license.org/)

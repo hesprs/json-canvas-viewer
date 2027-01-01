@@ -1,9 +1,9 @@
-import type { BaseOptions } from '$';
-import type { BaseArgs } from '$/BaseModule';
 import { BaseModule } from '$/BaseModule';
 import DataManager from '$/DataManager';
 import StyleManager from '$/StyleManager';
 import { hook } from '$/utilities';
+import type { BaseOptions } from '$';
+import type { BaseArgs } from '$/BaseModule';
 
 type Augmentation = {
 	refresh: Controller['refresh'];
@@ -17,17 +17,11 @@ export default class Controller extends BaseModule<BaseOptions, Augmentation> {
 	private readonly DM: DataManager;
 	private readonly SM: StyleManager;
 	private readonly resizeObserver: ResizeObserver;
-	private perFrame: {
-		lastScale: number;
-		lastOffsets: { x: number; y: number };
-	} = {
+	private perFrame: { lastScale: number; lastOffsets: { x: number; y: number } } = {
 		lastOffsets: { x: 0, y: 0 },
 		lastScale: 1,
 	};
-	private readonly lastResizeCenter: {
-		x?: number;
-		y?: number;
-	} = {};
+	private readonly lastResizeCenter: { x?: number; y?: number } = {};
 
 	onResize = hook<[number, number]>();
 	onRefresh = hook();
@@ -38,11 +32,7 @@ export default class Controller extends BaseModule<BaseOptions, Augmentation> {
 		this.SM = this.container.get(StyleManager);
 		this.resizeObserver = new ResizeObserver(this.onResizeCallback);
 		this.SM.onChangeTheme.subscribe(this.refresh);
-		this.augment({
-			onRefresh: this.onRefresh,
-			onResize: this.onResize,
-			refresh: this.refresh,
-		});
+		this.augment({ onRefresh: this.onRefresh, onResize: this.onResize, refresh: this.refresh });
 		this.onStart(this.start);
 		this.onRestart(this.refresh);
 		this.onDispose(this.dispose);

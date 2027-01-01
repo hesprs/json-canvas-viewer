@@ -1,5 +1,5 @@
-import type { JSONCanvas, Parser } from '@repo/shared';
 import { marked } from 'marked';
+import type { JSONCanvas, Parser } from '@repo/shared';
 
 export default function vitePluginJsonCanvas(parser: Parser = marked) {
 	return {

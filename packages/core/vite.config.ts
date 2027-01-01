@@ -6,11 +6,6 @@ const p = createP(import.meta.url);
 
 export default defineConfig({
 	plugins: [canvas()],
-	resolve: {
-		alias: {
-			$: p('src/kernel'),
-			'@': p('src'),
-		},
-	},
+	resolve: { alias: { $: p('src/kernel'), '@': p('src') } },
 	root: p('test'),
 });

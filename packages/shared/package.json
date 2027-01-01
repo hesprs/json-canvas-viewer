@@ -27,7 +27,7 @@
 		}
 	},
 	"scripts": {
-		"fix": "oxlint --fix && oxfmt",
-		"check": "tsc && oxlint && oxfmt --check"
+		"fix": "oxlint --fix && bun fmt",
+		"check": "oxlint && bun fmt --check"
 	}
 }

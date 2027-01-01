@@ -1,9 +1,9 @@
-import type { BaseOptions } from '$';
-import type { BaseArgs } from '$/BaseModule';
 import { BaseModule } from '$/BaseModule';
 import DataManager from '$/DataManager';
 import { applyStyles, destroyError } from '$/utilities';
 import style from './styles.scss?inline';
+import type { BaseOptions } from '$';
+import type { BaseArgs } from '$/BaseModule';
 
 type Options = {
 	preventMistouchAtStart?: boolean;
@@ -25,13 +25,7 @@ export default class MistouchPreventer extends BaseModule<Options, Augmentation>
 		lastY: number;
 		initialX: number;
 		initialY: number;
-	} = {
-		initialX: 0,
-		initialY: 0,
-		lastX: 0,
-		lastY: 0,
-		record: false,
-	};
+	} = { initialX: 0, initialY: 0, lastX: 0, lastY: 0, record: false };
 
 	private get preventionContainer() {
 		if (!this._preventionContainer) throw destroyError;

@@ -43,9 +43,9 @@
 		"provenance": true
 	},
 	"scripts": {
-		"fix": "oxlint --fix && oxfmt",
-		"build": "bun --bun tsdown",
-		"check": "vue-tsc && oxlint && oxfmt --check",
+		"fix": "oxlint --fix && bun fmt",
+		"compile": "bun --bun tsdown",
+		"check": "vue-tsc && oxlint && bun fmt --check",
 		"dev": "bun --bun vite"
 	},
 	"dependencies": {
@@ -53,10 +53,10 @@
 	},
 	"devDependencies": {
 		"@repo/shared": "workspace:*",
-		"unplugin-vue": "^8.0.0",
+		"unplugin-vue": "^8.1.0",
 		"vite-plugin-json-canvas": "workspace:*",
 		"vue": "catalog:",
-		"vue-tsc": "^3.3.11"
+		"vue-tsc": "^3.4.5"
 	},
 	"peerDependencies": {
 		"vue": "catalog:"

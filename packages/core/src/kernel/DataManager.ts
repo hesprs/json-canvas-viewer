@@ -1,11 +1,11 @@
+import { BaseModule } from '$/BaseModule';
+import style from '$/styles.scss?inline';
+import { applyStyles, getAnchorCoord, hook } from '$/utilities';
 import type { BaseOptions } from '$';
 import type { BaseArgs } from '$/BaseModule';
 import type { Box, NodeBounds } from '$/types';
 import type { Hook } from '$/utilities';
 import type { JSONCanvas, JSONCanvasEdge, JSONCanvasNode } from '@repo/shared';
-import { BaseModule } from '$/BaseModule';
-import style from '$/styles.scss?inline';
-import { applyStyles, getAnchorCoord, hook } from '$/utilities';
 
 const INITIAL_VIEWPORT_PADDING = 100;
 const NODE_LABEL_MARGIN = 40;
@@ -32,11 +32,7 @@ export type NodeItem = {
 	onLoseActive?: Hook;
 };
 
-export type EdgeItem = {
-	ref: JSONCanvasEdge;
-	box: Box;
-	controlPoints?: Array<number>;
-};
+export type EdgeItem = { ref: JSONCanvasEdge; box: Box; controlPoints?: Array<number> };
 
 type NodeMap = Record<string, NodeItem>;
 type EdgeMap = Record<string, EdgeItem>;
@@ -54,10 +50,7 @@ export default class DataManager extends BaseModule<Options, Augmentation> {
 		scale: number;
 		container: HTMLDivElement;
 	} = {
-		canvasData: {
-			edges: [],
-			nodes: [],
-		},
+		canvasData: { edges: [], nodes: [] },
 		container: document.createElement('div'),
 		edgeMap: {},
 		nodeBounds: {
@@ -102,11 +95,7 @@ export default class DataManager extends BaseModule<Options, Augmentation> {
 	}
 
 	private readonly start = () => {
-		const canvasData = {
-			edges: [],
-			nodes: [],
-			...this.options.canvas,
-		};
+		const canvasData = { edges: [], nodes: [], ...this.options.canvas };
 
 		Object.assign(this.data, {
 			canvasData,
@@ -119,10 +108,7 @@ export default class DataManager extends BaseModule<Options, Augmentation> {
 		});
 
 		this.data.canvasData.nodes.forEach((node) => {
-			const item: NodeItem = {
-				box: this.getNodeBox(node),
-				ref: node,
-			};
+			const item: NodeItem = { box: this.getNodeBox(node), ref: node };
 			this.data.nodeMap[node.id] = item;
 
 			// Re-process attachments
@@ -138,10 +124,7 @@ export default class DataManager extends BaseModule<Options, Augmentation> {
 			}
 		});
 		this.data.canvasData.edges.forEach((edge) => {
-			this.data.edgeMap[edge.id] = {
-				box: this.getEdgeBox(edge),
-				ref: edge,
-			};
+			this.data.edgeMap[edge.id] = { box: this.getEdgeBox(edge), ref: edge };
 		});
 		this.resetView();
 	};

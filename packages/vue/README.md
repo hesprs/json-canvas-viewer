@@ -97,4 +97,4 @@ Refer to the [documentation](https://github.com/hesprs/json-canvas-viewer/wiki/)
 
 ## 📝 Copyright & License
 
-Copyright ©️ 2025-2026 Hesprs (Hēsperus) | [MIT License](https://mit-license.org/)
+Copyright ©️ 2025-2027 Hēsperus | [MIT License](https://mit-license.org/)

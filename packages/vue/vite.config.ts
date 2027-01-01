@@ -7,10 +7,6 @@ const p = createP(import.meta.url);
 
 export default defineConfig({
 	plugins: [canvas(), vue()],
-	resolve: {
-		alias: {
-			'@': p('src'),
-		},
-	},
+	resolve: { alias: { '@': p('src') } },
 	root: 'test',
 });

@@ -6,29 +6,27 @@
 	],
 	"type": "module",
 	"catalog": {
-		"react": "^19.3.0",
-		"react-dom": "^19.3.0",
-		"preact": "^11.0.0",
-		"vue": "^3.5.43",
-		"vite": "^8.3.2",
-		"marked": "^18.0.14"
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"preact": "^11.3.0",
+		"vue": "^3.5.49",
+		"vite": "^8.4.6",
+		"marked": "^18.4.5"
 	},
 	"scripts": {
-		"fix": "turbo run fix && oxfmt docs README.md",
-		"build": "turbo run build",
-		"check": "turbo run check",
-		"check:docs": "oxfmt --check docs README.md",
+		"fix": "turbo run fix && bun fmt docs README.md",
+		"compile": "turbo run compile",
+		"check": "turbo run check && bun fmt --check docs README.md",
 		"dev": "turbo run dev"
 	},
 	"devDependencies": {
-		"@types/bun": "^1.4.2",
-		"oxfmt": "^0.71.0",
-		"oxlint": "1.86.0",
-		"oxlint-tsgolint": "^7.0.2003",
-		"tsdown": "^0.23.0",
-		"turbo": "^2.11.6",
+		"@types/bun": "^1.5.0",
+		"oxlint": "^1.100.0",
+		"oxlint-tsgolint": "^7.1.2000",
+		"tsdown": "^0.23.13",
+		"turbo": "^2.11.19",
 		"typescript": "^6.0.3",
 		"vite": "catalog:"
 	},
-	"packageManager": "bun@1.4.2"
+	"packageManager": "bun@1.5.0"
 }

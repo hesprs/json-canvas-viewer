@@ -1,14 +1,3 @@
-import type {
-	Options,
-	JSONCanvasViewerInterface,
-	GeneralModuleCtor,
-	Hook,
-	JSONCanvasTextNode,
-	JSONCanvasLinkNode,
-	JSONCanvasFileNode,
-	JSONCanvas,
-} from 'json-canvas-viewer';
-import type { CSSProperties, ReactNode } from 'react';
 import { JSONCanvasViewer } from 'json-canvas-viewer';
 import React, {
 	forwardRef,
@@ -20,6 +9,17 @@ import React, {
 	useState,
 } from 'react';
 import { createPortal, flushSync } from 'react-dom';
+import type {
+	GeneralModuleCtor,
+	Hook,
+	JSONCanvas,
+	JSONCanvasFileNode,
+	JSONCanvasLinkNode,
+	JSONCanvasTextNode,
+	JSONCanvasViewerInterface,
+	Options,
+} from 'json-canvas-viewer';
+import type { CSSProperties, ReactNode } from 'react';
 
 type ModuleInputCtor = Array<GeneralModuleCtor>;
 
@@ -42,9 +42,7 @@ type FileSlotProps = {
 	onLoseActive: Hook;
 };
 
-type ViewerHandle<T extends ModuleInputCtor> = {
-	viewer?: JSONCanvasViewerInterface<T>;
-};
+type ViewerHandle<T extends ModuleInputCtor> = { viewer?: JSONCanvasViewerInterface<T> };
 
 type ViewerProps<T extends ModuleInputCtor = ModuleInputCtor> = {
 	modules?: T;
@@ -63,11 +61,7 @@ type ViewerProps<T extends ModuleInputCtor = ModuleInputCtor> = {
 	style?: CSSProperties;
 };
 
-type PortalEntry = {
-	id: string;
-	container: HTMLDivElement;
-	element: ReactNode;
-};
+type PortalEntry = { id: string; container: HTMLDivElement; element: ReactNode };
 
 const emptyOptions = {} as ViewerProps['options'];
 
@@ -149,12 +143,7 @@ export default forwardRef(
 					upsertPortal(
 						node.id,
 						container,
-						renderFn({
-							content,
-							node,
-							onActive,
-							onLoseActive,
-						} as N),
+						renderFn({ content, node, onActive, onLoseActive } as N),
 					);
 					onBeforeUnmount.subscribe(() => {
 						removePortalById(node.id);
@@ -206,11 +195,7 @@ export default forwardRef(
 						if (el) containerRef.current = el;
 					}}
 					className={className}
-					style={{
-						maxHeight: '100vh',
-						maxWidth: '100vw',
-						...style,
-					}}
+					style={{ maxHeight: '100vh', maxWidth: '100vw', ...style }}
 					dangerouslySetInnerHTML={prerenderHtml ? { __html: prerenderHtml } : undefined}
 					suppressHydrationWarning={Boolean(prerenderHtml)}
 				/>

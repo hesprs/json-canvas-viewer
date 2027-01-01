@@ -1,3 +1,9 @@
+import { BaseModule } from '$/BaseModule';
+import Controller from '$/Controller';
+import DataManager from '$/DataManager';
+import InteractionHandler from '$/InteractionHandler';
+import StyleManager from '$/StyleManager';
+import { destroyError, hook } from '$/utilities';
 import type { BaseOptions } from '$';
 import type { BaseArgs } from '$/BaseModule';
 import type { NodeItem } from '$/DataManager';
@@ -10,17 +16,8 @@ import type {
 	JSONCanvasTextNode,
 	Parser,
 } from '@repo/shared';
-import { BaseModule } from '$/BaseModule';
-import Controller from '$/Controller';
-import DataManager from '$/DataManager';
-import InteractionHandler from '$/InteractionHandler';
-import StyleManager from '$/StyleManager';
-import { destroyError, hook } from '$/utilities';
 
-type Options = {
-	parser?: Parser;
-	nodeComponents?: Partial<ComponentDict>;
-} & BaseOptions;
+type Options = { parser?: Parser; nodeComponents?: Partial<ComponentDict> } & BaseOptions;
 
 type Augmentation = {
 	onNodeActive: OverlayManager['onNodeActive'];
@@ -60,9 +57,7 @@ type ComponentNodeMap = {
 	link: JSONCanvasLinkNode;
 };
 
-type ComponentDict = {
-	[K in keyof ComponentNodeMap]: NodeComponentHook<ComponentNodeMap[K]>;
-};
+type ComponentDict = { [K in keyof ComponentNodeMap]: NodeComponentHook<ComponentNodeMap[K]> };
 
 const supportedTypes = ['markdown', 'image', 'audio', 'video'] as const;
 

@@ -6,26 +6,26 @@ The core package scopes its CSS under `.JSON-Canvas-Viewer`. Most styling is dri
 
 #### Root / layout
 
-| Class                 | Controls                                                                                                   |
-| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Class | Controls |
+| --- | --- |
 | `.JSON-Canvas-Viewer` | Root viewer container. Sets base theme variables, layout, sizing, overflow, and text/fill/stroke defaults. |
-| `.JCV-main-canvas`    | Main rendered canvas element.                                                                              |
-| `.JCV-overlays`       | Overlay layer that sits above the canvas.                                                                  |
+| `.JCV-main-canvas` | Main rendered canvas element. |
+| `.JCV-overlays` | Overlay layer that sits above the canvas. |
 
 #### Overlay content
 
-| Class                         | Controls                                                                                          |
-| ----------------------------- | ------------------------------------------------------------------------------------------------- |
-| `.JCV-overlay-container`      | Root box for a node overlay: radius, containment, background, transitions, and interaction state. |
-| `.JCV-overlay-border`         | Overlay border styling and active border color.                                                   |
-| `.JCV-content`                | Content wrapper inside an overlay.                                                                |
-| `.JCV-markdown-content`       | Markdown overlay layout and scroll styling.                                                       |
-| `.JCV-parsed-content-wrapper` | Parsed markdown content area, padding, scrolling, and flow layout.                                |
-| `.JCV-click-layer`            | Transparent interaction layer for embedded content.                                               |
-| `.JCV-link-iframe`            | Full-size iframe overlay content.                                                                 |
-| `.JCV-audio`                  | Full-size audio overlay content.                                                                  |
-| `.JCV-video`                  | Full-size video overlay content.                                                                  |
-| `.JCV-img`                    | Image overlay sizing and object-fit behavior.                                                     |
+| Class | Controls |
+| --- | --- |
+| `.JCV-overlay-container` | Root box for a node overlay: radius, containment, background, transitions, and interaction state. |
+| `.JCV-overlay-border` | Overlay border styling and active border color. |
+| `.JCV-content` | Content wrapper inside an overlay. |
+| `.JCV-markdown-content` | Markdown overlay layout and scroll styling. |
+| `.JCV-parsed-content-wrapper` | Parsed markdown content area, padding, scrolling, and flow layout. |
+| `.JCV-click-layer` | Transparent interaction layer for embedded content. |
+| `.JCV-link-iframe` | Full-size iframe overlay content. |
+| `.JCV-audio` | Full-size audio overlay content. |
+| `.JCV-video` | Full-size video overlay content. |
+| `.JCV-img` | Image overlay sizing and object-fit behavior. |
 
 ### How to override styles
 

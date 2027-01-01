@@ -1,25 +1,25 @@
 <script lang="ts" generic="T extends ModuleInputCtor" setup>
-import type {
-	Options,
-	JSONCanvasViewerInterface,
-	GeneralModuleCtor,
-	Hook,
-	JSONCanvasTextNode,
-	JSONCanvasLinkNode,
-	JSONCanvasFileNode,
-	JSONCanvas,
-} from 'json-canvas-viewer';
-import type { ComponentInternalInstance } from 'vue';
 import { JSONCanvasViewer, renderToString } from 'json-canvas-viewer';
 import {
+	createApp,
+	getCurrentInstance,
 	onMounted,
 	onUnmounted,
+	reactive,
 	useTemplateRef,
 	watch,
-	getCurrentInstance,
-	createApp,
-	reactive,
 } from 'vue';
+import type {
+	GeneralModuleCtor,
+	Hook,
+	JSONCanvas,
+	JSONCanvasFileNode,
+	JSONCanvasLinkNode,
+	JSONCanvasTextNode,
+	JSONCanvasViewerInterface,
+	Options,
+} from 'json-canvas-viewer';
+import type { ComponentInternalInstance } from 'vue';
 
 export type ModuleInputCtor = Array<GeneralModuleCtor>;
 
@@ -66,13 +66,7 @@ let viewer: JSONCanvasViewerInterface<T> | undefined;
 const instance = getCurrentInstance() as ComponentInternalInstance;
 defineExpose({ viewer });
 
-const prerender = isPrerendering
-	? await renderToString({
-			attachments,
-			canvas,
-			...options,
-		})
-	: '';
+const prerender = isPrerendering ? await renderToString({ attachments, canvas, ...options }) : '';
 
 const slots = defineSlots<{
 	text?: (props: TextSlotProps) => unknown;
@@ -102,15 +96,7 @@ function createNodeFunc<N extends TextSlotProps | FileSlotProps | LinkSlotProps>
 		onLoseActive: Hook;
 	}) => {
 		const app = createApp({
-			render: () =>
-				slotFn(
-					reactive({
-						content,
-						node,
-						onActive,
-						onLoseActive,
-					}) as N,
-				),
+			render: () => slotFn(reactive({ content, node, onActive, onLoseActive }) as N),
 		});
 		app._context = instance.appContext;
 		app.mount(container);

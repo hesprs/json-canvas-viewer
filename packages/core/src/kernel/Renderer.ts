@@ -1,12 +1,12 @@
-import type { BaseArgs } from '$/BaseModule';
-import type { EdgeItem, NodeItem } from '$/DataManager';
-import type { Box } from '$/types';
-import type { JSONCanvasGroupNode, JSONCanvasNode } from '@repo/shared';
 import { BaseModule } from '$/BaseModule';
 import Controller from '$/Controller';
 import DataManager from '$/DataManager';
 import StyleManager from '$/StyleManager';
 import { destroyError, drawRoundRect, getAnchorCoord, resizeCanvasForDPR } from '$/utilities';
+import type { BaseArgs } from '$/BaseModule';
+import type { EdgeItem, NodeItem } from '$/DataManager';
+import type { Box } from '$/types';
+import type { JSONCanvasGroupNode, JSONCanvasNode } from '@repo/shared';
 
 const ARROW_LENGTH = 12;
 const ARROW_WIDTH = 4;
@@ -70,12 +70,6 @@ export default class Renderer extends BaseModule {
 		});
 		this.ctx.restore();
 	};
-
-	private readonly isInside = (inner: Box, outer: Box) =>
-		inner.left > outer.left &&
-		inner.top > outer.top &&
-		inner.right < outer.right &&
-		inner.bottom < outer.bottom;
 
 	private readonly isOutside = (inner: Box, outer: Box) =>
 		inner.right < outer.left ||

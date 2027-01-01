@@ -1,9 +1,9 @@
-import type { BaseArgs } from '$/BaseModule';
 import { BaseModule } from '$/BaseModule';
 import Controller from '$/Controller';
 import DataManager from '$/DataManager';
 import { applyStyles, destroyError, round } from '$/utilities';
 import style from './styles.scss?inline';
+import type { BaseArgs } from '$/BaseModule';
 
 export default class DebugPanel extends BaseModule {
 	private _debugPanel?: HTMLDivElement;

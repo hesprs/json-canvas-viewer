@@ -1,25 +1,19 @@
 {
 	"$schema": "https://turborepo.dev/schema.json",
 	"ui": "stream",
+	"noUpdateNotifier": true,
+	"concurrency": "100%",
+	"agentGuidance": false,
+	"globalDependencies": ["bunfig.toml"],
 	"tasks": {
-		"build": {
-			"dependsOn": ["^build"],
+		"compile": {
+			"dependsOn": ["^compile"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["dist/**"],
-            "cache": true
+			"cache": true
 		},
-		"fix": {
-            "dependsOn": [],
-            "cache": true
-        },
-		"check": {
-            "cache": true,
-			"dependsOn": ["^build"]
-		},
-		"dev": {
-            "dependsOn": ["^build"],
-			"cache": false,
-			"persistent": true
-		}
+		"fix": { "dependsOn": [], "cache": true },
+		"check": { "cache": true, "dependsOn": ["^compile"] },
+		"dev": { "dependsOn": ["^compile"], "cache": false, "persistent": true }
 	}
 }

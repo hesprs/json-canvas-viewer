@@ -1,6 +1,3 @@
-import type { BaseOptions } from '$';
-import type { BaseArgs } from '$/BaseModule';
-import type { JSONCanvasEdge, JSONCanvasNode } from '@repo/shared';
 import { BaseModule } from '$/BaseModule';
 import Controller from '$/Controller';
 import DataManager from '$/DataManager';
@@ -13,14 +10,13 @@ import {
 	resizeCanvasForDPR,
 } from '$/utilities';
 import style from './styles.scss?inline';
+import type { BaseOptions } from '$';
+import type { BaseArgs } from '$/BaseModule';
+import type { JSONCanvasEdge, JSONCanvasNode } from '@repo/shared';
 
-type Options = {
-	minimapCollapsed?: boolean;
-} & BaseOptions;
+type Options = { minimapCollapsed?: boolean } & BaseOptions;
 
-type Augmentation = {
-	toggleMinimapCollapse: Minimap['toggleCollapse'];
-};
+type Augmentation = { toggleMinimapCollapse: Minimap['toggleCollapse'] };
 
 const toggleCollapseIcon =
 	'<svg viewBox="-3.6 -3.6 31.2 31.2" stroke-width=".4"><path d="M15.707 4.293a1 1 0 0 1 0 1.414L9.414 12l6.293 6.293a1 1 0 0 1-1.414 1.414l-7-7a1 1 0 0 1 0-1.414l7-7a1 1 0 0 1 1.414 0Z" /></svg>';
